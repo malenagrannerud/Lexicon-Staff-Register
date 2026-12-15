@@ -1,0 +1,15 @@
+/workspaces/Lexicon-Staff-Register/bin/Debug/net10.0/Lexicon-Staff-Register
+/workspaces/Lexicon-Staff-Register/bin/Debug/net10.0/Lexicon-Staff-Register.deps.json
+/workspaces/Lexicon-Staff-Register/bin/Debug/net10.0/Lexicon-Staff-Register.runtimeconfig.json
+/workspaces/Lexicon-Staff-Register/bin/Debug/net10.0/Lexicon-Staff-Register.dll
+/workspaces/Lexicon-Staff-Register/bin/Debug/net10.0/Lexicon-Staff-Register.pdb
+/workspaces/Lexicon-Staff-Register/obj/Debug/net10.0/Lexicon-Staff-Register.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/Lexicon-Staff-Register/obj/Debug/net10.0/Lexicon-Staff-Register.AssemblyInfoInputs.cache
+/workspaces/Lexicon-Staff-Register/obj/Debug/net10.0/Lexicon-Staff-Register.AssemblyInfo.cs
+/workspaces/Lexicon-Staff-Register/obj/Debug/net10.0/Lexicon-Staff-Register.csproj.CoreCompileInputs.cache
+/workspaces/Lexicon-Staff-Register/obj/Debug/net10.0/Lexicon-Staff-Register.sourcelink.json
+/workspaces/Lexicon-Staff-Register/obj/Debug/net10.0/Lexicon-Staff-Register.dll
+/workspaces/Lexicon-Staff-Register/obj/Debug/net10.0/refint/Lexicon-Staff-Register.dll
+/workspaces/Lexicon-Staff-Register/obj/Debug/net10.0/Lexicon-Staff-Register.pdb
+/workspaces/Lexicon-Staff-Register/obj/Debug/net10.0/Lexicon-Staff-Register.genruntimeconfig.cache
+/workspaces/Lexicon-Staff-Register/obj/Debug/net10.0/ref/Lexicon-Staff-Register.dll
