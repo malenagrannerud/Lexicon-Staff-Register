@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Lexicon-Staff-Register")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5c9be9e6a184afa7832385102cfe6b91ca126fa3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7189498cacbee6bf7a58b274ecbcbf029e97d582")]
 [assembly: System.Reflection.AssemblyProductAttribute("Lexicon-Staff-Register")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Lexicon-Staff-Register")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

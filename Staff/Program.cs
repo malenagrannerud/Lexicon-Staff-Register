@@ -6,61 +6,72 @@ public class Program
     {
         Console.WriteLine("--- STAFF REGISTER ---");
 
-        List<Employee> staffRegister = new List<Employee>(); 
-        fillList(staffRegister); // Test employers 
+        var staffRegister = SeedEmployees();
 
-        bool alternative = true; 
-        while (alternative)
+        while (true)
         {
-            Console.Write("\n1. Add employee | 2. See employees | 3. Exit: ");
-            string menu = Console.ReadLine() ?? ""; 
+            Console.WriteLine("\n--- STAFF REGISTER ---");
+            Console.WriteLine("1. Add employee");
+            Console.WriteLine("2. List employees");
+            Console.WriteLine("3. Exit");
+            Console.Write("Choice: ");
 
-            if (menu == "1")
+            switch (Console.ReadLine())
             {
-                Console.Write("\nNew employee name: ");
-                string inputName = Console.ReadLine()!;
-
-                Console.Write("New employee salary: ");
-                string inputSalary = Console.ReadLine()!;
-
-                addEmployeeToRegister(staffRegister, inputName, inputSalary);
-            }
-            if (menu == "2")
-            {
-                printRegister(staffRegister); 
-            }
-            if (menu == "3")
-            {
-                Console.WriteLine("Bye!");
-                alternative = false; 
-            }          
+                case "1":
+                    AddEmployee(staffRegister);
+                    break;
+                case "2":
+                    PrintRegister(staffRegister);
+                    break;
+                case "3":
+                    return; // Avslutar Main och hela programmet rent
+                default:
+                    Console.WriteLine("Invalid choice. Please enter 1, 2 or 3.");
+                    break;
+            }         
         }       
     }
 
-    public static void fillList(List<Employee> aRegister)
+     private static List<Employee> SeedEmployees() =>
+    [
+        new("Ann Persson", 30000),
+        new("Per Ek", 30000),
+        new("Bo Persson", 20000),
+        new("Ia Andersson", 10000)
+    ];
+
+    
+
+    private static void AddEmployee(List<Employee> register)
     {
-        Employee e1 = new Employee("Ann Persson", "30 000");
-        aRegister.Add(e1); 
-        Employee e2 = new Employee("Per Ek", "30 000");
-        aRegister.Add(e2); 
-        Employee e3 = new Employee("Bo Persson", "20 000");
-        aRegister.Add(e3); 
-        Employee e4 = new Employee("Ia Andersson", "10 000");
-        aRegister.Add(e4); 
+        Console.Write("Name: ");
+        string name = Console.ReadLine()?.Trim() ?? "";
+
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            Console.WriteLine("Name cannot be empty.");
+            return;
+        }
+
+        Console.Write("Salary (SEK): ");
+        if (!decimal.TryParse(Console.ReadLine(), out decimal salary) || salary < 0)
+        {
+            Console.WriteLine("Invalid input. Must be a positive number.");
+            return;
+        }
+
+        register.Add(new Employee(name, salary));
+        Console.WriteLine($"{name} added.");
     }
 
-    public static void printRegister(List<Employee> register)
+
+    public static void PrintRegister(List<Employee> register)
     {
         Console.WriteLine($"\n{"Name", -20} {"Salary [sek]", 16}");
         foreach(Employee employee in register)
         {
             Console.WriteLine(employee);
         }   
-    }
-
-    public static void addEmployeeToRegister(List<Employee> register, string inputName, string inputSalary)
-    {
-        Employee newEmp = new Employee(inputName, inputSalary); 
-        register.Add(newEmp); 
     }
 }
