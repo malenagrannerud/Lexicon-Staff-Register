@@ -17,9 +17,11 @@ public class Employee{
         salary = inputSalary; 
     }
 
+    
+
     public override string ToString()
     {
-        return $"Name: {name}, Salary: {salary} sek";
+        return $"{name, -20} {salary, 10} ";
     }
     
 }

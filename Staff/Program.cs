@@ -12,17 +12,22 @@ public class Program
         bool alternative = true; 
         while (alternative)
         {
-            Console.WriteLine("1. Add employee, 2. See all employees, 3. Exit");
+            Console.Write("\n1. Add employee | 2. See employees | 3. Exit: ");
             string menu = Console.ReadLine() ?? ""; 
 
             if (menu == "1")
             {
-                Console.WriteLine("Add a new employee (Name, salary)");
-                addEmployeeToRegister(staffRegister);
+                Console.Write("\nNew employee name: ");
+                string inputName = Console.ReadLine()!;
+
+                Console.Write("New employee salary: ");
+                string inputSalary = Console.ReadLine()!;
+
+                addEmployeeToRegister(staffRegister, inputName, inputSalary);
             }
             if (menu == "2")
             {
-                printStaffRegister(staffRegister); 
+                printRegister(staffRegister); 
             }
             if (menu == "3")
             {
@@ -44,18 +49,17 @@ public class Program
         aRegister.Add(e4); 
     }
 
-    public static void printStaffRegister(List<Employee> aRegister)
+    public static void printRegister(List<Employee> register)
     {
-        foreach(Employee employee in aRegister)
+        Console.WriteLine($"\n{"Name", -20} {"Salary [sek]", 16}");
+        foreach(Employee employee in register)
         {
             Console.WriteLine(employee);
         }   
     }
 
-    public static void addEmployeeToRegister(List<Employee> register)
+    public static void addEmployeeToRegister(List<Employee> register, string inputName, string inputSalary)
     {
-        string inputName = Console.ReadLine()!; 
-        string inputSalary = Console.ReadLine()!;
         Employee newEmp = new Employee(inputName, inputSalary); 
         register.Add(newEmp); 
     }
