@@ -22,7 +22,7 @@ public class Employee{
 
 
 
-    public override string ToString() => $"{Nr} {_name}    {salary}";
+    public override string ToString() => $"{_name}    {salary}";
 
     /*
     public override string ToString()

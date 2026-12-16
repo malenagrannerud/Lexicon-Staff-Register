@@ -64,7 +64,7 @@ public class Program
 
     public static void PrintRegister()
     {
-        Console.WriteLine($"\n{"NR "}{"NAME    "}{"SALARY [SEK]"}");
+        Console.WriteLine($"\n{"NAME    "}{"SALARY [SEK]"}");
         foreach(Employee employee in _register.GetEmployees() )
         {
             Console.WriteLine(employee.ToString());
