@@ -2,9 +2,11 @@
 
 public class Program
 {
+    private static Register _register = new Register();  // only private members 
+    
     static void Main(string[] args)
     {
-        var staffRegister = SeedEmployees();
+        SeedEmployees(); // ToDo: Sätt en break point här, se vad som händer 
 
         while (true)
         {
@@ -13,10 +15,10 @@ public class Program
             switch (Console.ReadLine())
             {
                 case "1":
-                    AddEmployee(staffRegister);
+                    AddInConsole(); 
                     break;
                 case "2":
-                    PrintRegister(staffRegister);
+                    PrintRegister();
                     break;
                 case "3":
                     return; // Avslutar Main och hela programmet
@@ -30,14 +32,14 @@ public class Program
 
     // *************************************************
 
-     private static List<Employee> SeedEmployees() =>
-    [
-        new("Ann Persson", 30000),
-        new("Per Ek", 30000),
-        new("Bo Persson", 20000),
-        new("Ia Andersson", 10000)
-    ];
-
+     private static void SeedEmployees()
+    {
+        _register.AddEmployee("Ann Persson", 30000);
+        _register.AddEmployee("Per Ek", 30000);
+        _register.AddEmployee("Bo Persson", 20000);
+        _register.AddEmployee("Ia Andersson", 10000);
+    }
+    
     private static void printMenu()
     {
         Console.WriteLine("\n--- STAFF REGISTER ---");
@@ -47,33 +49,23 @@ public class Program
         Console.Write("Choice: ");
     }
 
-    private static void AddEmployee(List<Employee> register)
+    private static void AddInConsole()
     {
         Console.Write("Name: ");
         string name = Console.ReadLine()?.Trim() ?? "";
 
-        if (string.IsNullOrWhiteSpace(name))
-        {
-            Console.WriteLine("Name cannot be empty.");
-            return;
-        }
-
         Console.Write("Salary (SEK): ");
-        if (!decimal.TryParse(Console.ReadLine(), out decimal salary) || salary < 0)
-        {
-            Console.WriteLine("Invalid input. Must be a positive number.");
-            return;
-        }
+        decimal salary = decimal.Parse(Console.ReadLine()!);
 
-        register.Add(new Employee(name, salary));
+        _register.AddEmployee(name, salary);
         Console.WriteLine($"{name} added.");
     }
 
 
-    public static void PrintRegister(List<Employee> register)
+    public static void PrintRegister()
     {
-        Console.WriteLine($"\n{"Name", -20} {"Salary [sek]", 16}");
-        foreach(Employee employee in register)
+        Console.WriteLine($"\n{"Nr"}{"Name"}{"Salary[sek]"}");
+        foreach(Employee employee in _register.GetEmployees() )
         {
             Console.WriteLine(employee);
         }   

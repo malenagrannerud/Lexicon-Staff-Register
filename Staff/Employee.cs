@@ -1,13 +1,9 @@
 
-
 /* Employee
-
 Modells an emplyee with name and salary
-
 */
 
 namespace StaffRegister; 
-
 
 public class Employee{
 
@@ -15,6 +11,7 @@ public class Employee{
     public decimal salary { get; set; }
     const decimal TAXRATE = 1; 
     static int Nr { get; set; } // en del av en employee, 
+
 
     public Employee(string inputName, decimal inputSalary) 
     {
