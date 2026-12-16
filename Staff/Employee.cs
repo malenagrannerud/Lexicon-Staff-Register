@@ -11,28 +11,26 @@ namespace StaffRegister;
 
 public class Employee{
 
-    /*
-    public string name; // HAS a name
-    public decimal salary; // HAS a salary
-    */
+    private string _name { get; } // Fields, camelCase
+    public decimal salary { get; }
+    const decimal TAXRATE = 1; 
+    static int Nr { get; set; } // en del av en employee, 
 
-
-    public string Name { get; }
-     public decimal Salary { get; }
-
-    public Employee(string inputName, decimal inputSalary) // OR use int.Parse() for salary
+    public Employee(string inputName, decimal inputSalary) 
     {
-        Name = inputName; 
-        Salary = inputSalary; 
+        _name = inputName; 
+        salary = inputSalary; 
+        Nr++; 
     }
 
 
 
-    public override string ToString() => $"{Name}|{Salary}";
+    public override string ToString() => $"{Nr}{_name}|{salary}";
+
     /*
     public override string ToString()
     {
-        return $"{name} {salary}";
+        return $"{Nr}{name}{salary}";
     }
     */
     

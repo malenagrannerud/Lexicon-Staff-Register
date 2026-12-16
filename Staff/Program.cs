@@ -4,18 +4,12 @@ public class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("--- STAFF REGISTER ---");
-
         var staffRegister = SeedEmployees();
 
         while (true)
         {
-            Console.WriteLine("\n--- STAFF REGISTER ---");
-            Console.WriteLine("1. Add employee");
-            Console.WriteLine("2. List employees");
-            Console.WriteLine("3. Exit");
-            Console.Write("Choice: ");
-
+            printMenu(); 
+            
             switch (Console.ReadLine())
             {
                 case "1":
@@ -25,13 +19,16 @@ public class Program
                     PrintRegister(staffRegister);
                     break;
                 case "3":
-                    return; // Avslutar Main och hela programmet rent
+                    return; // Avslutar Main och hela programmet
                 default:
-                    Console.WriteLine("Invalid choice. Please enter 1, 2 or 3.");
+                    Console.WriteLine("Invalid choice. Enter 1, 2 or 3.");
                     break;
             }         
         }       
     }
+
+
+    // *************************************************
 
      private static List<Employee> SeedEmployees() =>
     [
@@ -41,7 +38,14 @@ public class Program
         new("Ia Andersson", 10000)
     ];
 
-    
+    private static void printMenu()
+    {
+        Console.WriteLine("\n--- STAFF REGISTER ---");
+        Console.WriteLine("1. Add employee");
+        Console.WriteLine("2. List employees");
+        Console.WriteLine("3. Exit");
+        Console.Write("Choice: ");
+    }
 
     private static void AddEmployee(List<Employee> register)
     {
