@@ -11,8 +11,8 @@ namespace StaffRegister;
 
 public class Employee{
 
-    private string _name { get; } // Fields, camelCase
-    public decimal salary { get; }
+    private string _name { get; set; } // Fields, camelCase
+    public decimal salary { get; set; }
     const decimal TAXRATE = 1; 
     static int Nr { get; set; } // en del av en employee, 
 
