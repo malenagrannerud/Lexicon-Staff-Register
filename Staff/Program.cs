@@ -51,10 +51,10 @@ public class Program
 
     private static void AddInConsole()
     {
-        Console.Write("Name: ");
+        Console.Write("Enter name: ");
         string name = Console.ReadLine()?.Trim() ?? "";
 
-        Console.Write("Salary (SEK): ");
+        Console.Write("Enter salary [SEK]: ");
         decimal salary = decimal.Parse(Console.ReadLine()!);
 
         _register.AddEmployee(name, salary);
@@ -64,10 +64,10 @@ public class Program
 
     public static void PrintRegister()
     {
-        Console.WriteLine($"\n{"Nr"}{"Name"}{"Salary[sek]"}");
+        Console.WriteLine($"\n{"NR "}{"NAME    "}{"SALARY [SEK]"}");
         foreach(Employee employee in _register.GetEmployees() )
         {
-            Console.WriteLine(employee);
+            Console.WriteLine(employee.ToString());
         }   
     }
 }
