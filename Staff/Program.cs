@@ -1,4 +1,4 @@
-﻿namespace StaffRegister;
+﻿namespace Staff;
 
 public class Program
 {
