@@ -1,7 +1,7 @@
 
 /* StaffRegister.Register.cs
 
-Models a register of employees. Implements the interface IReadOnlyList
+Models a register of employees. Implements IRegister
 
 
 */
@@ -9,7 +9,7 @@ Models a register of employees. Implements the interface IReadOnlyList
 
 namespace StaffRegister; 
 
-internal class Register {
+internal class Register : IRegister {
     
     private List<Employee> _employees; 
 
