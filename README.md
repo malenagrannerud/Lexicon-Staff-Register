@@ -113,7 +113,7 @@ classDiagram
 
 ### Robust, framtidssäkrad, testbar kod
 
-#### Robusthet
+#### Robust
 - Validera input: Använd TryParse eller motsvarande i UI-lagret --> felaktiga inmatningar aldrig kraschar programmet.
 - Validera i konstruktorn (t.ex. null, tomma strängar och negativa tal) --> ogiltiga objekt ej skapas.
 - Hantera kantfall: Programmet ska funka även vid tomma listor, nollvärden eller oväntade menyval.
@@ -132,9 +132,4 @@ classDiagram
 - AAA struktur. Varje test är uppdelat i Arrange (förbered), Act (utför) och Assert (kontrollera).
 - Testa normalfall ("happy path") och felscenario ("sad path") 
   
-------------------------
-Q: ToString() istället för Console.WriteLine
-- --> Employee formaterar sin text, slipper veta att det är konsol som används.
-
-Q: Get () Set() metoder
 
