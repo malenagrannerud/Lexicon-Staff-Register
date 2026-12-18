@@ -1,5 +1,4 @@
-# Lexicon-Staff-Register
-
+# StaffRegister
 
 Företag i resturangbranchen vill ha ett litet personalregister. De har två krav
 
@@ -24,6 +23,83 @@ lidande)
 
 
 ## Lösning 
+```text
+PersonalRegisterLexNet2026.slnx                  (solution, binder ihop projekten)
+│
+├── PersonalRegisterLexNet2026/                  (huvudprojekt, körbart)
+│   ├── PersonalRegisterLexNet2026.csproj
+│   ├── Program.cs          startpunkt, skapar objekten
+│   ├── Main.cs             menyloop
+│   ├── Employee.cs
+│   ├── Payroll.cs          implementerar IPayroll
+│   ├── IPayroll.cs
+│   ├── SalaryLevel.cs      enum
+│   ├── Robot.cs            övningsexempel, används inte
+│   └── ConsoleUI.cs        namespace .UI, implementerar IUI
+│
+├── PersonalRegisterLexNet2026_Abstractions/     (klassbibliotek)
+│   ├── PersonalRegisterLexNet2026_Abstractions.csproj
+│   └── IUI.cs
+│
+├── PersonalRegisterLexNet2026_Helpers/          (klassbibliotek)
+│   ├── PersonalRegisterLexNet2026_Helpers.csproj
+│   ├── Util.cs             AskForString, AskForUInt
+│   └── MenuHelpers.cs      konstanterna A, P, Q
+│
+└── PersonalRegisterLexNet2026Tests/             (testprojekt)
+    ├── PersonalRegisterLexNet2026Tests.csproj
+    ├── UtilTests.cs
+    └── MockUI.cs           namespace .UI, kan ligga här eller i huvudprojektet
+```
+
+```mermaid
+classDiagram
+    class IUI {
+        <<interface>>
+        +GetInput() string
+        +Print(message) void
+    }
+    class ConsoleUI
+    class MockUI
+    class IPayroll {
+        <<interface>>
+        +AddEmployee(name, salary) void
+        +AddEmployee(emp) void
+        +GetEmployees() IReadOnlyList~Employee~
+    }
+    class Payroll
+    class Employee {
+        +Name string
+        +Salary uint
+        +SalaryLevel SalaryLevel
+        +ToString() string
+    }
+    class SalaryLevel {
+        <<enumeration>>
+        Junior
+        Senior
+    }
+    class Main {
+        +Run() void
+    }
+    class Util {
+        +AskForString(prompt, ui) string
+        +AskForUInt(prompt, ui) uint
+    }
+    class Program
+
+    IUI <|.. ConsoleUI
+    IUI <|.. MockUI
+    IPayroll <|.. Payroll
+    Payroll o-- Employee : "0..*"
+    Employee --> SalaryLevel
+    Main --> IUI
+    Main --> IPayroll
+    Util ..> IUI
+    Program ..> Main : skapar
+```
+
+
 
 ### Uppgift 1: Kandidater för klasser (substantiv i texten): 
 - Register. Hanterar lista av anställda. 
