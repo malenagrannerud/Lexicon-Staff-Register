@@ -22,7 +22,7 @@ internal class Register {
         _employees.Add(employee); 
     }
 
-    public IReadOnlyList<Employee> GetEmployees() { // I
+    public IReadOnlyList<Employee> GetEmployees() { 
             return _employees.AsReadOnly();
         }
     /*
